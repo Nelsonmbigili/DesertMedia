@@ -1,6 +1,6 @@
-# FANOOS: Project Production
+## FANOOS: Project Production
 
-## Introduction
+### Introduction
 
 FANOOS is an interactive light and sound installation for the desert, it involves three handheld lanterns that call participants to seach for one another in the desert and spend time together in a calming state supported by the smoth ligting and sounds.
 
@@ -10,7 +10,7 @@ Because the main interaction is wireless and invisible, we also built a simple *
 
 ---
 
-## System Overview
+### System Overview
 
 The system has four devices: three lanterns and one controller. Each lantern broadcasts a short message several times a second. From the signal strength (RSSI) of the other lanterns' messages, it works out which of them are near. From that, each lantern is in one of three states:
 
@@ -22,7 +22,7 @@ Each lantern keeps its own colour. Between the states,the blinking pace and the 
 
 ---
 
-## Hardware
+### Hardware
 
 **Each lantern contains:**
 - Adafruit **ESP32-S3 Reverse TFT Feather**: the radio and lighting logic
@@ -60,13 +60,13 @@ The laser-cut SVG files and the light shrout 3D model can be found here: *[GitHu
 
 ---
 
-## Software
+### Software
 
 All boards run CircuitPython, with three programs. On each lantern, the ESP32-S3 senses the other lanterns, chooses the state, and runs the strip animation and the LED blinking. The lantern's RP2040 receives that state over serial and crossfades between looping sounds. The controller's ESP32-S3 displays states, distances and battery levels, and sends brightness and volume commands. The sound tells the story of a search: a slow beep when a lantern is alone, and the same beep faster in a pair, as the search nears completion. When all three meet, the beeping gives way to three calm themes, one per lantern, which together form a single piece. We designed the beeps in Chrome Music Lab and exported them as seamless loops.  Code and related files can be found here: [GitHub link]
 
 ---
 
-## ESP-NOW Protocol
+### ESP-NOW Protocol
 
 ESP-NOW was the core of the project. It lets ESP32 boards send small packets directly to each other, with very low delay . All devices broadcast on channel 6. Each lantern sends a status message every 0.2 s 
 ```
@@ -82,7 +82,7 @@ Proximity comes from the signal strength (RSSI) of each received packet: a stron
 
 ---
 
-## Power Management
+### Power Management
 
 - Each lantern runs on **one LiPo battery** shared by both boards through a BAT-to-BAT wire.
 - One switch turns both boards off together by pulling their EN pins to ground.
