@@ -87,7 +87,7 @@ Proximity comes from the signal strength (RSSI) of each received packet: a stron
 - Each lantern runs on **one LiPo battery** shared by both boards through a BAT-to-BAT wire.
 - One switch turns both boards off together by pulling their EN pins to ground.
 - Each lantern reads its own battery level from the onboard fuel gauge (MAX17048) and sends it to the controller.
-- The 3W LED and the strip at full brightness together drew enough current to make the board brown out and reset. We capped the 3W LED at 70% and added `safemode.py`, which restarts the board automatically after a brownout.
+- The 3W LED and the strip at full brightness together drew enough current to make the board brown out and reset. We also added `safemode.py`, which restarts the board automatically if anything goes wrong.
 
 
 ---
