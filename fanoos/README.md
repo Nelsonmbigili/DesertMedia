@@ -51,11 +51,11 @@ The laser-cut SVG files and the light shrout 3D model can be found here: *[GitHu
 
 ### Lantern schematic
 
-![FANOOS lantern schematic](./assets/fanoos_lantern_schematic.png)
+![FANOOS lantern schematic](../assets/fanoos_lantern_schematic.png)
 
 ### Controller schematic
 
-![FANOOS lantern schematic](./assets/fanoos_controller_schematic.png)
+![FANOOS lantern schematic](../assets/fanoos_controller_schematic.png)
 
 
 ---
