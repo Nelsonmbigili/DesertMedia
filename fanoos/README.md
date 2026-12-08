@@ -1,53 +1,62 @@
-## FANOOS: Project Production
+# FANOOS: Project Production
 
-### Introduction
+## Introduction
 
-FANOOS is an interactive light and sound installation for the desert, it involves three handheld lanterns that call participants to seach for one another in the desert and spend time together in a calming state supported by the smoth ligting and sounds.
+FANOOS is an interactive light and sound installation designed for the Abu Dhabi desert. It consists of three handheld lanterns that encourage participants to find one another through light and sound. As they come together, the lanterns respond to their proximity, gradually shifting from individual searching patterns to a shared, calmer experience.
 
-The lanterns sense each other wirelessly using **ESP-NOW**, a direct radio protocol between ESP32 boards that needs no Wi-Fi router or internet. That matters as our installations happens in the Abu Dhabi desert.
-
-Because the main interaction is wireless and invisible, we also built a simple **controller**. It shows what is happening between the lanterns: whether they sense each other and what state each one is in, and how much battery each has left. We later added controls for **volume** and **brightness**, so the installation can be adjusted on site to adjust based on evironment and video recording porposes.
+The installation uses ESP-NOW, a wireless communication protocol that allows the lanterns to communicate directly without requiring Wi-Fi or an internet connection. A separate controller allows us to monitor the installation and adjust settings such as brightness and volume while on site.
 
 ---
 
-### System Overview
+## System Overview
 
-The system has four devices: three lanterns and one controller. Each lantern broadcasts a short message several times a second. From the signal strength (RSSI) of the other lanterns' messages, it works out which of them are near. From that, each lantern is in one of three states:
+FANOOS consists of three lanterns and one controller. Each lantern communicates wirelessly with the others and uses the received signal strength (RSSI) to estimate their proximity.
 
-- **Alone:** no lantern nearby
-- **Pair:** one other lantern nearby
-- **All:** all three lanterns together
+Based on this information, the lanterns operate in three states:
 
-Each lantern keeps its own colour. Between the states,the blinking pace and the sound the lanterns plays change. A slow beep sound is played when a lantern is alone, indicating a state of searching, and fast paced beep in a pair mode, indicating the search is almost complete. When all three meet, the lanterns turn white and the experience settles into calm. Each state also has its own sound loop that coexist well to create a combined calm state. The controller listens to all of these messages and displays them but is not involved in the interaction. It can be used to broadcast commands back to the lanterns for brightness, volume, a manual state and blackout for testing.
+- **Alone:** A lantern cannot detect the others.
+- **Pair:** Two lanterns are within range of each other.
+- **All:** All three lanterns are together.
+
+Each state changes the lighting animations and sound. The individual lanterns retain their own colours and patterns, while their blinking speeds and audio respond to the current state. When all three meet, the lighting turns white and the sound transitions into a calmer combination of audio loops.
+
+The controller provides a way to observe the system without being part of its main interaction. It displays the lanterns' states, proximity information and battery levels, while also allowing manual adjustments and testing controls.
 
 ---
 
-### Hardware
+## Hardware
 
-**Each lantern contains:**
-- Adafruit **ESP32-S3 Reverse TFT Feather**: the radio and lighting logic
-- **Prop-Maker FeatherWing**: drives the light
-- Adafruit **RP2040 Prop-Maker Feather**: plays audio
-- **RGBW NeoPixel strip** (23 pixels): side light with a moving animation
-- **3W RGB LED**: downward light that projects on the ground
-- Speaker, LiPo battery and on/off switch
-- Laser-cut hexagonal body in 3 mm white acrylic, with a different flower cut pattern on each lantern
-- 3D-printed inner shroud that gives each of the six panels its own light chamber
+The installation was built using Adafruit development boards, custom laser-cut acrylic bodies and 3D-printed components.
 
-**The three lanterns:**
-Each lantern is laser cut with its own geometric pattern imitating flowers, designed by our team. Each also has its own colour. The pattern and the colour together give each lantern its own personality:
+### Lanterns
 
-- **Lantern 1:** flowers and stars; a warm **amber** strip with an **azure** blinking light
-- **Lantern 2:** sunburst; a **teal** strip with a **rose** blinking light
-- **Lantern 3:** eight-petal flower; a **violet** strip with a **lime** blinking light
+Each lantern contains:
 
-The laser-cut SVG files and the light shrout 3D model can be found here: *[GitHub link]*
+- Adafruit **ESP32-S3 Reverse TFT Feather** for wireless communication and lighting logic.
+- **Prop-Maker FeatherWing** to drive the lighting.
+- Adafruit **RP2040 Prop-Maker Feather** for audio playback.
+- **RGBW NeoPixel strip** (23 pixels) for the side lighting.
+- **3W RGB LED** for projecting light onto the ground.
+- Speaker, LiPo battery and power switch.
+- Laser-cut hexagonal body made from 3 mm white acrylic.
+- 3D-printed inner shroud separating the six illuminated panels.
 
-**The controller contains:**
-- ESP32-S3 Reverse TFT Feather (its built-in screen and three buttons)
-- Three 10 kΩ potentiometers: 3W LED brightness, strip brightness and volume
-- One latching mode button
-- LiPo battery, on/off switch and a 3D-printed enclosure 
+Each lantern has a different geometric pattern and colour combination, giving it an individual appearance:
+
+- **Lantern 1:** Flower and star patterns, with an amber strip and azure blinking light.
+- **Lantern 2:** Sunburst pattern, with a teal strip and rose blinking light.
+- **Lantern 3:** Eight-petal flower, with a violet strip and lime blinking light.
+
+The laser-cut SVG files and 3D models are available on [GitHub link].
+
+### Controller
+
+The controller contains:
+
+- Adafruit ESP32-S3 Reverse TFT Feather, using its built-in display and three buttons.
+- Three 10 kΩ potentiometers for adjusting LED brightness, strip brightness and volume.
+- A latching mode button.
+- LiPo battery, power switch and 3D-printed enclosure.
 
 ### Lantern schematic
 
@@ -55,41 +64,48 @@ The laser-cut SVG files and the light shrout 3D model can be found here: *[GitHu
 
 ### Controller schematic
 
-![FANOOS lantern schematic](../assets/fanoos_controller_schematic.png)
-
-
----
-
-### Software
-
-All boards run CircuitPython, with three programs. On each lantern, the ESP32-S3 senses the other lanterns, chooses the state, and runs the strip animation and the LED blinking. The lantern's RP2040 receives that state over serial and crossfades between looping sounds. The controller's ESP32-S3 displays states, distances and battery levels, and sends brightness and volume commands. The sound tells the story of a search: a slow beep when a lantern is alone, and the same beep faster in a pair, as the search nears completion. When all three meet, the beeping gives way to three calm themes, one per lantern, which together form a single piece. We designed the beeps in Chrome Music Lab and exported them as seamless loops.  Code and related files can be found here: [GitHub link]
+![FANOOS controller schematic](../assets/fanoos_controller_schematic.png)
 
 ---
 
-### ESP-NOW Protocol
+## Software
 
-ESP-NOW was the core of the project. It lets ESP32 boards send small packets directly to each other, with very low delay . All devices broadcast on channel 6. Each lantern sends a status message every 0.2 s 
-```
+All devices run CircuitPython. The software is divided across the ESP32-S3 and RP2040 boards.
+
+The ESP32-S3 on each lantern handles wireless communication, proximity detection and lighting. It determines the current state and controls the LED and NeoPixel animations. The RP2040 handles audio playback, receiving state updates from the ESP32-S3 over serial and crossfading between sound loops.
+
+The controller runs a separate program that receives lantern status messages, displays the installation's current state and sends adjustment commands.
+
+The sound was designed as part of the interaction rather than as background audio. We created the beeps in Chrome Music Lab and exported them as seamless loops. The three calmer themes were designed to work together when the lanterns meet.
+
+Source code and related files are available on [GitHub link].
+
+---
+
+## ESP-NOW Communication
+
+ESP-NOW allows the four devices to communicate directly over radio. All devices operate on channel 6, with each lantern broadcasting a status packet every 0.2 seconds.
+
+A typical lantern message contains:
+
+```text
 (L, id, state, blink-phase, rssi1, rssi2, rssi3, battery%, mV)
 ```
 
-and the controller replies with commands 
-```
+The controller sends commands in the following format:
+
+```text
 (C, led%, strip%, volume%, auto, manual-state, blackout)
 ```
 
-Proximity comes from the signal strength (RSSI) of each received packet: a stronger signal means a closer lantern. Raw RSSI is noisy, so we smooth it over time, count a lantern as near above about −50 dBm, and add 4 dB of offset. A lantern that is silent for 3 seconds is dropped. Because each lantern reports how strongly it hears the others, the controller can show a live map of the whole installation, and lanterns in a group share their blink phase so they pulse together.
+The lanterns use RSSI measurements to estimate proximity. Since signal strength can fluctuate, readings are smoothed over time. A threshold of approximately −50 dBm, together with a 4 dB offset, is used to determine whether another lantern is nearby. Devices that stop broadcasting for three seconds are removed from the active list.
+
+Each lantern also reports the signal strength of the others, allowing the controller to display their relationships. The messages include blink-phase information, which helps lanterns in the same group synchronise their lighting.
 
 ---
 
-### Power Management
+## Power Management
 
-- Each lantern runs on **one LiPo battery** shared by both boards through a BAT-to-BAT wire.
-- One switch turns both boards off together by pulling their EN pins to ground.
-- Each lantern reads its own battery level from the onboard fuel gauge (MAX17048) and sends it to the controller.
-- The 3W LED and the strip at full brightness together drew enough current to make the board brown out and reset. We also added `safemode.py`, which restarts the board automatically if anything goes wrong.
+Each lantern uses a single LiPo battery shared between its ESP32-S3 and RP2040 boards. Both boards are connected to the same power source and switched off together through their EN pins.
 
-
----
-
-## Problems and Reflections
+Battery readings are obtained through the onboard MAX17048 fuel gauge and transmitted to the controller for monitoring.
